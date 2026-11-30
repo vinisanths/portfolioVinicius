@@ -14,7 +14,8 @@ import {
   ExternalLink, 
   BookOpen,
   Sparkles,
-  Terminal
+  Terminal,
+  Download
 } from 'lucide-react';
 import { CONTACT, PROFILE } from '../data/portfolio';
 
@@ -103,7 +104,7 @@ export const Contact = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* CARDS DE CONTATO DIRETO COM BOTÃO COPIAR */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-16">
             
             {/* E-mail Card com Copiar */}
             <div className="bg-slate-900/60 border border-slate-800/80 rounded-xl p-5 shadow-card backdrop-blur-md flex flex-col justify-between group hover:border-emerald-500/40 transition-all">
@@ -230,6 +231,30 @@ export const Contact = () => {
               <span className="mt-4 text-xs font-mono text-slate-300 flex items-center">
                 <span>Ver projetos no GitHub</span>
                 <span className="ml-1 group-hover:translate-x-1 transition-transform">→</span>
+              </span>
+            </a>
+
+            {/* Download CV Card */}
+            <a
+              href="/curriculo-vinicius-2026.pdf"
+              download
+              className="bg-slate-900/60 border border-emerald-500/30 rounded-xl p-5 shadow-card backdrop-blur-md flex flex-col justify-between group hover:border-emerald-500/60 transition-all"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <div className="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                    <Download size={18} />
+                  </div>
+                  <span className="text-xs font-mono text-emerald-400/70 group-hover:text-emerald-400 transition-colors">PDF</span>
+                </div>
+                <div className="text-xs text-slate-400 font-mono">Currículo & Portfolio</div>
+                <div className="text-sm font-semibold text-slate-100 font-mono mt-0.5">
+                  Vinicius Santos — 2026
+                </div>
+              </div>
+              <span className="mt-4 text-xs font-mono text-emerald-300 flex items-center">
+                <span>Baixar Currículo PDF</span>
+                <span className="ml-1 group-hover:translate-y-0.5 transition-transform">↓</span>
               </span>
             </a>
 

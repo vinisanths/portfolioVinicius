@@ -577,29 +577,21 @@ const EnhancedCaseStudies: React.FC = () => {
           )}
         </AnimatePresence>
 
-        {/* Call to Action */}
+        {/* Download CV */}
         <motion.section
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="mt-16 bg-gradient-to-r from-green-500/10 to-green-600/10 border border-green-400/30 rounded-lg p-8 text-center"
+          className="mt-16 flex justify-center"
         >
-          <h2 className="text-2xl font-bold text-green-400 mb-4">
-            INTERESTED_IN_A_SIMILAR_PROJECT?
-          </h2>
-          <p className="text-green-200 mb-6 max-w-2xl mx-auto">
-            Let's discuss how we can transform your infrastructure and achieve similar results for your organization.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <InteractiveButton variant="primary" icon={<ArrowRight className="w-4 h-4" />}>
-              Start Your Project
-            </InteractiveButton>
-            
-            <InteractiveButton variant="outline" icon={<FileText className="w-4 h-4" />}>
-              Download Case Study PDF
-            </InteractiveButton>
-          </div>
+          <a
+            href="/curriculo-vinicius-2026.pdf"
+            download
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 font-mono text-sm hover:bg-emerald-500/20 hover:border-emerald-400/70 transition-all duration-200"
+          >
+            <FileText className="w-4 h-4" />
+            Baixar Currículo / Portfolio PDF
+          </a>
         </motion.section>
       </div>
     </AnimatedBackground>

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { TerminalHeader } from '../components/TerminalHeader';
 import { Typewriter } from '../components/Typewriter';
-import { Calendar, Code, Zap, Award, GraduationCap, Briefcase, CheckCircle2, ChevronRight, Check, ArrowRight } from 'lucide-react';
+import { Calendar, Code, Zap, Award, GraduationCap, Briefcase, CheckCircle2, ChevronRight, Check, ArrowRight, Download } from 'lucide-react';
 import { PROFILE, EXPERIENCES, EDUCATION, CERTIFICATIONS } from '../data/portfolio';
 
 export const About = () => {
@@ -130,6 +130,18 @@ export const About = () => {
                     </span>
                   ))}
                 </div>
+              </div>
+
+              {/* Download CV */}
+              <div className="mt-4">
+                <a
+                  href="/curriculo-vinicius-2026.pdf"
+                  download
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 font-mono text-sm hover:bg-emerald-500/20 hover:border-emerald-400/70 transition-all duration-200"
+                >
+                  <Download size={15} />
+                  Baixar Currículo PDF
+                </a>
               </div>
             </motion.div>
           </div>
