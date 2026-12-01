@@ -37,6 +37,7 @@ import {
   statusColors,
   difficultyColors
 } from '../visual/VisualComponents';
+import { CURRICULO_PDF } from '../../data/portfolio';
 
 interface CaseStudy {
   id: number;
@@ -585,8 +586,8 @@ const EnhancedCaseStudies: React.FC = () => {
           className="mt-16 flex justify-center"
         >
           <a
-            href="/curriculo-vinicius-2026.pdf"
-            download
+            href={CURRICULO_PDF}
+            download="Curriculo-Vinicius-Santos-2026.pdf"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 font-mono text-sm hover:bg-emerald-500/20 hover:border-emerald-400/70 transition-all duration-200"
           >
             <FileText className="w-4 h-4" />

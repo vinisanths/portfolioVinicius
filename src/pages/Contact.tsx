@@ -17,7 +17,7 @@ import {
   Terminal,
   Download
 } from 'lucide-react';
-import { CONTACT, PROFILE } from '../data/portfolio';
+import { CONTACT, PROFILE, CURRICULO_PDF } from '../data/portfolio';
 
 export const Contact = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -236,8 +236,8 @@ export const Contact = () => {
 
             {/* Download CV Card */}
             <a
-              href="/curriculo-vinicius-2026.pdf"
-              download
+              href={CURRICULO_PDF}
+              download="Curriculo-Vinicius-Santos-2026.pdf"
               className="bg-slate-900/60 border border-emerald-500/30 rounded-xl p-5 shadow-card backdrop-blur-md flex flex-col justify-between group hover:border-emerald-500/60 transition-all"
             >
               <div>

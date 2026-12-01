@@ -1,3 +1,7 @@
+import curriculoPdf from '../assets/curriculo-vinicius-2026.pdf';
+
+export const CURRICULO_PDF = curriculoPdf;
+
 export interface Profile {
   name: string;
   fullName: string;
