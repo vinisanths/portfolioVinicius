@@ -41,7 +41,7 @@ export const Navbar = () => {
             </Link>
 
             {/* Disponibilidade Status Badge (Executive Style) */}
-            <div className="hidden lg:flex items-center space-x-2 px-2.5 py-1 rounded-full bg-slate-900/80 border border-emerald-500/30 text-[11px] text-slate-300 font-mono">
+            <div className="hidden xl:flex items-center space-x-2 px-2.5 py-1 rounded-full bg-slate-900/80 border border-emerald-500/30 text-[11px] text-slate-300 font-mono">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -51,7 +51,7 @@ export const Navbar = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1 lg:space-x-2">
+          <div className="hidden lg:flex items-center space-x-1 xl:space-x-2">
             {navItems.map((item) => {
               const IconComponent = item.icon;
               const active = isActive(item.path);
@@ -86,7 +86,7 @@ export const Navbar = () => {
           </div>
 
           {/* Quick External Links (GitHub & LinkedIn) */}
-          <div className="hidden md:flex items-center space-x-2 pl-2 border-l border-slate-800/80">
+          <div className="hidden lg:flex items-center space-x-2 pl-2 border-l border-slate-800/80">
             <a
               href={PROFILE.github}
               target="_blank"
@@ -108,7 +108,7 @@ export const Navbar = () => {
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex md:hidden items-center space-x-2">
+          <div className="flex lg:hidden items-center space-x-2">
             <div className="flex items-center px-2 py-0.5 rounded-full bg-slate-900 border border-emerald-500/30 text-[10px] text-slate-300 font-mono">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-pulse" />
               <span>Disponível</span>
@@ -132,7 +132,7 @@ export const Navbar = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden bg-slate-950/95 border-b border-slate-800/90 backdrop-blur-xl px-4 py-3 shadow-2xl"
+            className="lg:hidden bg-slate-950/95 border-b border-slate-800/90 backdrop-blur-xl px-4 py-3 shadow-2xl max-h-[calc(100vh-4rem)] overflow-y-auto"
           >
             <div className="space-y-1">
               {navItems.map((item) => {

@@ -104,7 +104,7 @@ export const Contact = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* CARDS DE CONTATO DIRETO COM BOTÃO COPIAR */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 mb-16">
             
             {/* E-mail Card com Copiar */}
             <div className="bg-slate-900/60 border border-slate-800/80 rounded-xl p-5 shadow-card backdrop-blur-md flex flex-col justify-between group hover:border-emerald-500/40 transition-all">

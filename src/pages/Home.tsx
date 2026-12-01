@@ -37,9 +37,9 @@ export const Home = () => {
       accent: 'cyan',
     },
     {
-      title: 'DevOps & IaC',
-      subtitle: 'Linux, Docker, CI/CD, Terraform',
-      badge: 'Automação',
+      title: 'Linux & IaC Local',
+      subtitle: 'Shell Script, Vagrant, CloudFormation',
+      badge: 'Automação Base',
       icon: Cpu,
       accent: 'emerald',
     },
@@ -71,7 +71,7 @@ export const Home = () => {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7 space-y-7"
+            className="lg:col-span-7 space-y-7 min-w-0"
           >
             {/* Badge superior discreto */}
             <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-xs font-mono text-slate-300 shadow-sm">
@@ -96,7 +96,7 @@ export const Home = () => {
 
             {/* Parágrafo de Posicionamento Técnico */}
             <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl font-sans">
-              Combino arquitetura em nuvem na AWS, automação com Terraform e Linux com uma mentalidade rigorosa de confiabilidade, qualidade e observabilidade contínua. Experiência prática em telemetria e integração de sistemas na <strong>Guará Space (UFMA)</strong>.
+              Base técnica em arquitetura AWS (Serverless, VPC, IAM), Linux, Vagrant e Python com mentalidade de qualidade, evoluindo nos próximos passos para Docker, Kubernetes, Terraform e esteiras de CI/CD. Atuação em telemetria e sistemas na <strong>Guará Space (UFMA)</strong>.
             </p>
 
             {/* Botões de Ação (CTAs) e Links Iconográficos */}
@@ -155,7 +155,7 @@ export const Home = () => {
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-5"
+            className="lg:col-span-5 min-w-0"
           >
             <div className="rounded-xl border border-slate-800 bg-slate-950/90 shadow-2xl backdrop-blur-xl overflow-hidden font-mono text-xs">
               
@@ -205,14 +205,21 @@ export const Home = () => {
                   </div>
                 </div>
 
-                {/* Linha 3: Stack principal */}
+                {/* Linha 3: Stack consolidada vs em estudo */}
                 <div>
                   <div className="flex items-center space-x-2">
                     <span className="text-emerald-400 font-semibold">vinisanths@aws:~$</span>
-                    <span className="text-slate-100">cat /etc/core-stack.conf</span>
+                    <span className="text-slate-100">cat stack.conf</span>
                   </div>
-                  <div className="mt-1 pl-4 border-l-2 border-slate-800 text-[11px] text-cyan-300">
-                    AWS • Terraform • Docker • Kubernetes • Linux • Python
+                  <div className="mt-1 pl-4 border-l-2 border-slate-800 text-[11px] space-y-1">
+                    <div>
+                      <span className="text-emerald-400">[core]</span>{' '}
+                      <span className="text-cyan-300">AWS • Linux • Vagrant • CloudFormation • Python</span>
+                    </div>
+                    <div>
+                      <span className="text-amber-400">[proximos_passos]</span>{' '}
+                      <span className="text-slate-400">Docker • Kubernetes • Terraform • CI/CD</span>
+                    </div>
                   </div>
                 </div>
 
@@ -291,7 +298,7 @@ export const Home = () => {
               Projetos em Destaque
             </h2>
             <p className="text-slate-400 text-sm mt-1 max-w-xl">
-              Automação de infraestrutura na nuvem, deploy de microsserviços e software para estações de telemetria.
+              Automação de infraestrutura na nuvem, arquiteturas serverless e laboratórios práticos na AWS e Linux.
             </p>
           </div>
 

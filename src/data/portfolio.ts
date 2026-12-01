@@ -39,11 +39,23 @@ export interface Education {
   description?: string;
 }
 
+export type SkillStage = 'core' | 'learning' | 'interest';
+
 export interface Skill {
   name: string;
   icon: string;
   category: 'cloud' | 'containers' | 'infrastructure' | 'devops' | 'development' | 'database';
   level: number;
+  stage?: SkillStage;
+}
+
+export interface SkillDomain {
+  id: string;
+  sectionTag: string;
+  title: string;
+  stage: SkillStage;
+  description: string;
+  skills: string[];
 }
 
 export interface Project {
@@ -51,7 +63,7 @@ export interface Project {
   image: string;
   description: string;
   technologies: string[];
-  category: 'AWS & Serverless' | 'DevOps & IaC' | 'Sistemas & Telemetria';
+  category: 'AWS & Serverless' | 'DevOps & IaC';
   githubLink: string;
   websiteLink?: string;
 }
@@ -370,21 +382,12 @@ export const PROJECTS: Project[] = [
     websiteLink: '',
   },
   {
-    title: 'Laboratórios de IaC, Containers e Automação DevOps',
+    title: 'Laboratórios de IaC Local e Automação Linux (Labs_DevOps)',
     image: 'https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
-    description: 'Coleção de ambientes reprodutíveis envolvendo imagens Docker otimizadas, esteiras de CI/CD, provisionamento declarativo de infraestrutura com Terraform/Ansible e automação de configuração em servidores Linux.',
-    technologies: ['Linux', 'Shell Script', 'Docker', 'Docker Compose', 'GitHub Actions', 'Terraform', 'Ansible', 'Kubernetes'],
+    description: 'Diário prático de laboratórios DevOps com provisionamento reprodutível de máquinas virtuais via Vagrant e VirtualBox (CentOS Stream 9 e Ubuntu), configuração de servidores web Apache, scripts em Python e arquivos declarativos JSON/YAML.',
+    technologies: ['Linux', 'Vagrant', 'VirtualBox', 'Shell Script', 'Apache', 'Python', 'YAML', 'JSON'],
     category: 'DevOps & IaC',
     githubLink: 'https://github.com/vinisanths/Labs_DevOps',
-    websiteLink: '',
-  },
-  {
-    title: 'Telemetria e Sistemas de Estação Terrestre — Guará Space (UFMA)',
-    image: 'https://images.unsplash.com/photo-1517976487502-d713c73400d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
-    description: 'Iniciativas técnicas desenvolvidas no Setor de Telemetria e Sistemas da Empresa Júnior aeroespacial da UFMA, abrangendo análise de dados operacionais, integração de sistemas e suporte a estação terrestre.',
-    technologies: ['Telemetria', 'Análise Orbital', 'Sistemas Embarcados', 'Programação', 'Testes'],
-    category: 'Sistemas & Telemetria',
-    githubLink: 'https://github.com/vinisanths',
     websiteLink: '',
   },
 ];
@@ -416,9 +419,125 @@ export const SKILLS_BY_CATEGORY = {
   database: SKILLS.filter(skill => skill.category === 'database'),
 };
 
+// ==========================================
+// 5.1 DOMÍNIOS TÉCNICOS (CURRICULO + GITHUB + LABS REAIS)
+// ==========================================
+export const SKILL_DOMAINS: SkillDomain[] = [
+  // --- BASE TÉCNICA (ESTUDOS, CERTIFICAÇÕES & LABS PRATICADOS) ---
+  {
+    id: 'cloud-aws',
+    sectionTag: '[aws]',
+    title: 'Cloud & Arquitetura AWS',
+    stage: 'core',
+    description:
+      'Base teórica e prática construída com 3 certificações AWS, labs da Escola da Nuvem e artigos técnicos no Medium.',
+    skills: [
+      'EC2',
+      'S3',
+      'RDS',
+      'DynamoDB',
+      'Lambda',
+      'API Gateway',
+      'SQS',
+      'SNS',
+      'EventBridge',
+      'IAM',
+      'STS',
+      'VPC',
+      'CloudWatch',
+      'CloudTrail',
+      'CloudFormation',
+      'Elastic Beanstalk',
+    ],
+  },
+  {
+    id: 'linux-iac-git',
+    sectionTag: '[linux] & [iac-local]',
+    title: 'Sistemas Linux, Vagrant & Versionamento',
+    stage: 'core',
+    description:
+      'Administração Linux (IFMA e Escola da Nuvem), provisionamento local de VMs com Vagrant/VirtualBox e versionamento com Git/GitHub.',
+    skills: ['Linux', 'Shell Script', 'Vagrant', 'VirtualBox', 'Git', 'GitHub'],
+  },
+  {
+    id: 'dev-data',
+    sectionTag: '[dev]',
+    title: 'Programação & Formatos de Dados',
+    stage: 'core',
+    description:
+      'Scripts e funções serverless em Python (Boto3), base acadêmica em Java, consultas SQL e estruturação em JSON/YAML.',
+    skills: ['Python', 'Java', 'SQL', 'JSON', 'YAML'],
+  },
+
+  // --- PRÓXIMOS PASSOS (CITADOS NO CURRÍCULO/README — SEM APLICAÇÃO REAL AINDA) ---
+  {
+    id: 'learning-containers',
+    sectionTag: '[próximos passos]',
+    title: 'Containers & Orquestração',
+    stage: 'learning',
+    description:
+      'Tecnologias presentes no currículo e plano de estudos, ainda em fase conceitual e preparação de laboratórios práticos.',
+    skills: ['Docker', 'Docker Compose', 'Kubernetes', 'Helm'],
+  },
+  {
+    id: 'learning-iac',
+    sectionTag: '[próximos passos]',
+    title: 'IaC Multi-cloud & Automação',
+    stage: 'learning',
+    description:
+      'Ferramentas listadas no roadmap e currículo para evoluir do Vagrant/CloudFormation para provisionamento declarativo em nuvem.',
+    skills: ['Terraform', 'Ansible', 'GitOps'],
+  },
+  {
+    id: 'learning-cicd',
+    sectionTag: '[próximos passos]',
+    title: 'CI/CD & Esteiras de Entrega',
+    stage: 'learning',
+    description:
+      'Serviços e ferramentas estudados em teoria (AWS Developer e roadmap DevOps), pendentes de projetos práticos próprios.',
+    skills: [
+      'AWS CodePipeline',
+      'AWS CodeBuild',
+      'AWS CodeDeploy',
+      'GitHub Actions',
+      'Jenkins',
+      'GitLab CI/CD',
+    ],
+  },
+  {
+    id: 'learning-obs-methods',
+    sectionTag: '[próximos passos]',
+    title: 'Observabilidade Avançada & Práticas',
+    stage: 'learning',
+    description:
+      'Stack de métricas e metodologias ágeis planejadas para aprofundamento prático além do CloudWatch/CloudTrail.',
+    skills: ['Prometheus', 'Grafana', 'Scrum'],
+  },
+
+  // --- ÁREAS DE INTERESSE & APLICAÇÃO ---
+  {
+    id: 'interests-iot',
+    sectionTag: '[interesses]',
+    title: 'IoT, Edge & Telemetria Aplicada',
+    stage: 'interest',
+    description:
+      'Convergência entre nuvem, dispositivos físicos e sistemas espaciais terrestres em atuação na Guará Space (UFMA).',
+    skills: [
+      'IoT',
+      'Edge Computing',
+      'Sistemas Embarcados',
+      'Robótica Aplicada',
+      'Telemetria Aeroespacial',
+    ],
+  },
+];
+
+export const CORE_SKILL_DOMAINS = SKILL_DOMAINS.filter(d => d.stage === 'core');
+export const LEARNING_SKILL_DOMAINS = SKILL_DOMAINS.filter(d => d.stage === 'learning');
+export const INTEREST_SKILL_DOMAINS = SKILL_DOMAINS.filter(d => d.stage === 'interest');
+
 export const PROJECTS_BY_CATEGORY = {
   all: PROJECTS,
   aws: PROJECTS.filter(project => project.category === 'AWS & Serverless'),
   devops: PROJECTS.filter(project => project.category === 'DevOps & IaC'),
-  telemetry: PROJECTS.filter(project => project.category === 'Sistemas & Telemetria'),
 };

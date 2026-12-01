@@ -66,7 +66,7 @@ export const About = () => {
                     Atualmente, expando meu conhecimento em engenharia de software cursando <strong>Análise e Desenvolvimento de Sistemas (ADS) na Universidade CEUMA</strong>, enquanto aplico na prática padrões de engenharia crítica como integrante do setor técnico de <strong>Telemetria e Sistemas da Guará Space (Empresa Júnior da UFMA)</strong> — atuando em recepção de dados orbitais, testes de sistemas embarcados e automação.
                   </p>
                   <p className="text-emerald-400 font-mono text-sm pt-2 border-t border-slate-800/80">
-                    &gt; Foco atual: Arquiteturas serverless na AWS, Infraestrutura como Código (Terraform), automação Linux, esteiras CI/CD e integração entre nuvem e telemetria.
+                    &gt; Foco atual: Consolidar projetos práticos em AWS Serverless e Linux/Vagrant, avançando para Docker, Kubernetes, Terraform e esteiras CI/CD.
                   </p>
                 </div>
               </div>
@@ -114,13 +114,13 @@ export const About = () => {
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {[
-                    'Arquitetura AWS Serverless',
-                    'Terraform (IaC)',
-                    'Containers (Docker & K8s)',
-                    'Linux & Shell Scripting',
-                    'Telemetria Orbital & IoT',
-                    'CI/CD Pipelines',
-                    'Qualidade & SRE',
+                    'AWS Serverless & CloudFormation',
+                    'Linux, Shell Script & Vagrant',
+                    'Git, GitHub & Python',
+                    'Telemetria & IoT (Guará Space)',
+                    'Próx. Passos: Docker, K8s & Terraform',
+                    'Próx. Passos: CI/CD & Observabilidade',
+                    'Qualidade & Documentação',
                   ].map((skill) => (
                     <span
                       key={skill}

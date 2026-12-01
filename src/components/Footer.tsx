@@ -117,13 +117,13 @@ export const Footer = () => {
           <div>
             © {currentYear} <span className="text-slate-300">{PROFILE.name}</span>. Todos os direitos reservados.
           </div>
-          <div className="flex items-center space-x-3 text-[11px]">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px]">
             <span className="text-slate-600">Foco:</span>
             <span className="text-slate-400">AWS Cloud</span>
             <span className="text-slate-600">•</span>
-            <span className="text-slate-400">DevOps & IaC</span>
+            <span className="text-slate-400">Linux & Vagrant</span>
             <span className="text-slate-600">•</span>
-            <span className="text-slate-400">Kubernetes</span>
+            <span className="text-slate-400">Serverless</span>
             <span className="text-slate-600">•</span>
             <span className="text-emerald-500/90 font-semibold">Guará Space</span>
           </div>

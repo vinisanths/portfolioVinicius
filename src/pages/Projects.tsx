@@ -1,17 +1,16 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TerminalHeader } from '../components/TerminalHeader';
-import { ExternalLink, Github, Filter, Layers, Server, Radio, ArrowUpRight } from 'lucide-react';
+import { ExternalLink, Github, Layers, Server, ArrowUpRight } from 'lucide-react';
 import { PROJECTS, PROFILE } from '../data/portfolio';
 
 export const Projects = () => {
-  const [activeFilter, setActiveFilter] = useState<'Todos' | 'AWS & Serverless' | 'DevOps & IaC' | 'Sistemas & Telemetria'>('Todos');
+  const [activeFilter, setActiveFilter] = useState<'Todos' | 'AWS & Serverless' | 'DevOps & IaC'>('Todos');
 
   const filters = [
     { id: 'Todos' as const, label: 'Todos os Projetos', count: PROJECTS.length, icon: Layers },
     { id: 'AWS & Serverless' as const, label: 'AWS & Serverless', count: PROJECTS.filter(p => p.category === 'AWS & Serverless').length, icon: Server },
     { id: 'DevOps & IaC' as const, label: 'DevOps & IaC', count: PROJECTS.filter(p => p.category === 'DevOps & IaC').length, icon: Server },
-    { id: 'Sistemas & Telemetria' as const, label: 'Sistemas & Telemetria', count: PROJECTS.filter(p => p.category === 'Sistemas & Telemetria').length, icon: Radio },
   ];
 
   const filteredProjects = activeFilter === 'Todos'
@@ -23,7 +22,7 @@ export const Projects = () => {
       {/* Terminal Header */}
       <TerminalHeader
         command="kubectl get deployments --all-namespaces"
-        description="Vitrine de engenharia: automação de infraestrutura, arquiteturas serverless e sistemas de telemetria"
+        description="Vitrine de engenharia: arquiteturas serverless na AWS, automação de infraestrutura e laboratórios DevOps"
       />
 
       {/* Filter Tabs */}
