@@ -67,7 +67,7 @@ export interface Project {
   image: string;
   description: string;
   technologies: string[];
-  category: 'AWS & Serverless' | 'DevOps & IaC';
+  category: 'AWS & Serverless' | 'DevOps & IaC' | 'Python & BI';
   githubLink: string;
   websiteLink?: string;
 }
@@ -359,6 +359,15 @@ export const SKILLS: Skill[] = [
 // ==========================================
 export const PROJECTS: Project[] = [
   {
+    title: 'BI Pizza Hut — Plataforma Executiva Multiunidade',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    description: 'Plataforma de Business Intelligence multiunidade com arquitetura modular em Python e Streamlit, auditoria de planilhas e validação cruzada de PDV, isolamento estrito por loja (RBAC com SHA-256), exportação gerencial em PDF e 184 testes automatizados (unitários e E2E com AppTest).',
+    technologies: ['Python', 'Streamlit', 'Pandas', 'Plotly', 'fpdf2', 'RBAC', 'Unittest / AppTest'],
+    category: 'Python & BI',
+    githubLink: 'https://github.com/vinisanths/DashboardPizzaHut',
+    websiteLink: 'https://dashboardpizzahut.streamlit.app/',
+  },
+  {
     title: 'Processamento de Pedidos Orientado a Eventos (AWS)',
     image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
     description: 'Arquitetura serverless event-driven para ingestão síncrona em tempo real (API Gateway) e processamento assíncrono em lote (S3), utilizando filas SQS para desacoplamento, funções Lambda para validação e DynamoDB para persistência de baixa latência.',
@@ -544,4 +553,5 @@ export const PROJECTS_BY_CATEGORY = {
   all: PROJECTS,
   aws: PROJECTS.filter(project => project.category === 'AWS & Serverless'),
   devops: PROJECTS.filter(project => project.category === 'DevOps & IaC'),
+  bi: PROJECTS.filter(project => project.category === 'Python & BI'),
 };

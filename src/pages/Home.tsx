@@ -366,15 +366,26 @@ export const Home = () => {
               </div>
 
               {/* Rodapé do Card com Link */}
-              <div className="p-6 pt-0">
+              <div className="p-6 pt-0 flex flex-col sm:flex-row gap-2.5">
+                {project.websiteLink && (
+                  <a
+                    href={project.websiteLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center space-x-2 py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-xs font-mono text-emerald-300 hover:text-emerald-200 hover:bg-emerald-500/20 hover:border-emerald-400/60 transition-all"
+                  >
+                    <ExternalLink size={14} />
+                    <span>Demo Online</span>
+                  </a>
+                )}
                 <a
                   href={project.githubLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center space-x-2 py-2.5 rounded-lg bg-slate-950/80 border border-slate-800 text-xs font-mono text-slate-300 hover:text-white hover:border-emerald-500/50 hover:bg-slate-900 transition-all"
+                  className="flex-1 inline-flex items-center justify-center space-x-2 py-2.5 px-3 rounded-lg bg-slate-950/80 border border-slate-800 text-xs font-mono text-slate-300 hover:text-white hover:border-emerald-500/50 hover:bg-slate-900 transition-all"
                 >
                   <Github size={14} />
-                  <span>Ver Repositório no GitHub</span>
+                  <span>{project.websiteLink ? 'GitHub' : 'Ver Repositório no GitHub'}</span>
                 </a>
               </div>
             </motion.div>

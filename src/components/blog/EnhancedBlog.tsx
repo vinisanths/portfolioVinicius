@@ -11,6 +11,7 @@ import {
   Cloud,
   Shield,
   Container,
+  BarChart3,
   X,
   FileText,
   ArrowUpRight,
@@ -41,6 +42,10 @@ const CATEGORY_META: Record<
   'Segurança & Observabilidade': {
     badgeClass: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
     icon: Shield,
+  },
+  'Python & BI': {
+    badgeClass: 'bg-sky-500/10 text-sky-300 border-sky-500/30',
+    icon: BarChart3,
   },
 };
 
@@ -81,6 +86,17 @@ const renderArticleContent = (content: string) => {
         >
           <code>{code}</code>
         </pre>
+      );
+    }
+
+    if (trimmed.startsWith('> ')) {
+      return (
+        <blockquote
+          key={idx}
+          className="border-l-2 border-emerald-400 pl-4 py-1 my-3 text-slate-200 italic text-sm sm:text-base bg-slate-950/50 rounded-r-lg"
+        >
+          {trimmed.slice(2)}
+        </blockquote>
       );
     }
 
@@ -239,6 +255,11 @@ const EnhancedBlog: React.FC = () => {
       id: 'Segurança & Observabilidade',
       label: 'Segurança & Observabilidade',
       count: MEDIUM_ARTICLES.filter((a) => a.category === 'Segurança & Observabilidade').length,
+    },
+    {
+      id: 'Python & BI',
+      label: 'Python & BI',
+      count: MEDIUM_ARTICLES.filter((a) => a.category === 'Python & BI').length,
     },
   ];
 

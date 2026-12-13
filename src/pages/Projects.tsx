@@ -1,16 +1,17 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TerminalHeader } from '../components/TerminalHeader';
-import { ExternalLink, Github, Layers, Server, ArrowUpRight } from 'lucide-react';
+import { ExternalLink, Github, Layers, Server, BarChart3, ArrowUpRight } from 'lucide-react';
 import { PROJECTS, PROFILE } from '../data/portfolio';
 
 export const Projects = () => {
-  const [activeFilter, setActiveFilter] = useState<'Todos' | 'AWS & Serverless' | 'DevOps & IaC'>('Todos');
+  const [activeFilter, setActiveFilter] = useState<'Todos' | 'AWS & Serverless' | 'DevOps & IaC' | 'Python & BI'>('Todos');
 
   const filters = [
     { id: 'Todos' as const, label: 'Todos os Projetos', count: PROJECTS.length, icon: Layers },
     { id: 'AWS & Serverless' as const, label: 'AWS & Serverless', count: PROJECTS.filter(p => p.category === 'AWS & Serverless').length, icon: Server },
     { id: 'DevOps & IaC' as const, label: 'DevOps & IaC', count: PROJECTS.filter(p => p.category === 'DevOps & IaC').length, icon: Server },
+    { id: 'Python & BI' as const, label: 'Python & BI', count: PROJECTS.filter(p => p.category === 'Python & BI').length, icon: BarChart3 },
   ];
 
   const filteredProjects = activeFilter === 'Todos'
@@ -119,15 +120,26 @@ export const Projects = () => {
                   </div>
 
                   {/* Actions */}
-                  <div className="p-6 pt-0">
+                  <div className="p-6 pt-0 flex flex-col sm:flex-row gap-2.5">
+                    {project.websiteLink && (
+                      <a
+                        href={project.websiteLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 inline-flex items-center justify-center space-x-2 py-2.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-xs font-mono text-emerald-300 hover:text-emerald-200 hover:bg-emerald-500/20 hover:border-emerald-400/60 transition-all shadow-sm"
+                      >
+                        <ExternalLink size={14} />
+                        <span>Demo Online</span>
+                      </a>
+                    )}
                     <a
                       href={project.githubLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center space-x-2 py-2.5 rounded-lg bg-slate-950/80 border border-slate-800 text-xs font-mono text-slate-200 hover:text-white hover:border-emerald-500/50 hover:bg-slate-900 transition-all shadow-sm"
+                      className="flex-1 inline-flex items-center justify-center space-x-2 py-2.5 px-3 rounded-lg bg-slate-950/80 border border-slate-800 text-xs font-mono text-slate-200 hover:text-white hover:border-emerald-500/50 hover:bg-slate-900 transition-all shadow-sm"
                     >
                       <Github size={15} />
-                      <span>Ver Repositório no GitHub</span>
+                      <span>{project.websiteLink ? 'GitHub' : 'Ver Repositório no GitHub'}</span>
                       <ArrowUpRight size={14} className="text-slate-500 group-hover:text-emerald-400" />
                     </a>
                   </div>
